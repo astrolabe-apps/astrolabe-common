@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "packageName": "@react-typed-forms/schemas-rn",
+      "comment": "Hide hidden actions in the button action renderer.",
+      "type": "patch"
+    }
+  ],
+  "packageName": "@react-typed-forms/schemas-rn"
+}
