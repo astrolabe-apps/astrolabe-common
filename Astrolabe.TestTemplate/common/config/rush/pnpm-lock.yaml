@@ -456,7 +456,7 @@ importers:
       '@astroapps/client': workspace:*
       '@astroapps/datagrid': workspace:*
       '@astroapps/schemas-datagrid': workspace:*
-      '@astroapps/searchstate': ^2.1.0
+      '@astroapps/searchstate': workspace:*
       '@codemirror/lang-json': ^6.0.1
       '@dnd-kit/core': ^6.0.5
       '@mhsdesign/jit-browser-tailwindcss': ^0.4.2
@@ -502,7 +502,7 @@ importers:
       use-resize-observer: 9.1.0_lyaf5xrb6vrc2axgtpensqbuh4
     devDependencies:
       '@astroapps/client': link:../astrolabe-client
-      '@astroapps/searchstate': 2.1.0
+      '@astroapps/searchstate': link:../astrolabe-searchstate
       '@dnd-kit/core': 6.1.0_lyaf5xrb6vrc2axgtpensqbuh4
       '@radix-ui/react-popover': 1.1.7_hnctggs6yzso7jvpeustvcuhry
       '@react-typed-forms/core': 5.1.4_react@19.2.3
@@ -908,7 +908,7 @@ importers:
     specifiers:
       '@astroapps/basic-editor': workspace:*
       '@astroapps/client': workspace:*
-      '@astroapps/searchstate': ^2.1.0
+      '@astroapps/searchstate': workspace:*
       '@react-typed-forms/core': ^5.1.4
       '@react-typed-forms/schemas': workspace:*
       '@react-typed-forms/schemas-html': workspace:*
@@ -928,7 +928,7 @@ importers:
     devDependencies:
       '@astroapps/basic-editor': link:../astrolabe-basic-editor
       '@astroapps/client': link:../astrolabe-client
-      '@astroapps/searchstate': 2.1.0
+      '@astroapps/searchstate': link:../astrolabe-searchstate
       '@react-typed-forms/core': 5.1.4_react@19.2.3
       '@react-typed-forms/schemas': link:../schemas
       '@react-typed-forms/schemas-html': link:../schemas-html
@@ -1186,7 +1186,7 @@ importers:
       '@mui/icons-material': ^5
       '@mui/material': ^5.14.13
       '@react-typed-forms/core': ^5.1.4
-      '@react-typed-forms/mui': workspace:^5.0.0
+      '@react-typed-forms/mui': workspace:^5.0.1
       '@react-typed-forms/schemas': workspace:*
       '@react-typed-forms/transform': ^0.2.0
       '@types/react': ~19.2
@@ -1425,7 +1425,7 @@ importers:
     specifiers:
       '@astroapps/client': workspace:*
       '@astroapps/forms-core': workspace:*
-      '@astroapps/searchstate': ^2.1.0
+      '@astroapps/searchstate': workspace:*
       '@babel/core': ^7.29.0
       '@expo/vector-icons': ^15.0.3
       '@internationalized/date': ^3.8.2
@@ -1482,7 +1482,7 @@ importers:
     dependencies:
       '@astroapps/client': link:../../../astrolabe-client
       '@astroapps/forms-core': link:../../../forms/core
-      '@astroapps/searchstate': 2.1.0
+      '@astroapps/searchstate': link:../../../astrolabe-searchstate
       '@expo/vector-icons': 15.1.1_t46efr67paierljyfewajr6z5e
       '@internationalized/date': 3.10.0
       '@react-native-community/datetimepicker': 9.1.0_tiya3yx7r35x6l2xazuptb7gwa
@@ -1698,9 +1698,6 @@ packages:
       '@csstools/css-tokenizer': 3.0.4
       lru-cache: 10.4.3
     dev: true
-
-  /@astroapps/searchstate/2.1.0:
-    resolution: {integrity: sha512-ZCdbr0R0AwZFWlAox81rIa/CdtRGmJ6lRoVSQKiIhdyQxpRLmVOJcB4BalHA/1A58Hnor2+cEepZwaYuReGNQA==}
 
   /@astroapps/swc-controls-plugin/1.1.0-next15-2:
     resolution: {integrity: sha512-//n2VgN/OLh8OMTNQCkOL8LXAmABDQtVFUZ73seqFwxTUrzc5DRtlo0RiGTXDOOgOnklp6piZ28Hg78q1J+OIQ==}

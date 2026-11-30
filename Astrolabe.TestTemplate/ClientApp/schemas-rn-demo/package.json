@@ -10,9 +10,9 @@
     "build": "tsc --noEmit"
   },
   "dependencies": {
-    "@astroapps/client": "^3.0.1",
-    "@astroapps/forms-core": "^3.0.4",
-    "@astroapps/searchstate": "^2.1.1",
+    "@astroapps/client": "workspace:*",
+    "@astroapps/forms-core": "workspace:*",
+    "@astroapps/searchstate": "workspace:*",
     "expo": "~57.0.27",
     "expo-asset": "~57.0.19",
     "expo-status-bar": "~57.0.1",

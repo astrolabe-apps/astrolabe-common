@@ -42,7 +42,7 @@
     "@react-typed-forms/schemas-html": "^6.0.1",
     "@astroapps/basic-editor": "workspace:*",
     "@astroapps/client": "^3.0.1",
-    "@astroapps/searchstate": "^2.1.1",
+    "@astroapps/searchstate": "workspace:*",
     "clsx": "^2.1.1",
     "react": "^18.2.0 || ^19",
     "react-dom": "^18.2.0 || ^19",

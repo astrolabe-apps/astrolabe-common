@@ -2,9 +2,18 @@
 
 import { useNavigationService } from "@astroapps/client";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 
+// useSearchParams needs a Suspense boundary, or `next build` fails prerendering the page
 export default function SyncRaceStartPage() {
+  return (
+    <Suspense>
+      <SyncRaceStart />
+    </Suspense>
+  );
+}
+
+function SyncRaceStart() {
   const nav = useNavigationService();
   const router = useRouter();
   const searchParams = useSearchParams();

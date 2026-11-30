@@ -13,8 +13,8 @@ All `rush` commands must be run from `Astrolabe.TestTemplate/` (the folder conta
 
 ### Pre-requisites
 - You have push access to https://github.com/astrolabe-apps/astrolabe-common and are working in a clone of it (not a fork)
-- Create a granular npm token with read/write access to the `@astroapps` packages and export it as `NPM_AUTH_TOKEN`. Check the token hasn't expired — that's the usual publish-day failure
-- Run `rush update` so dependencies are installed. There is no separate build step — each package's `prepack` script runs its build during publish
+- Be logged in to npm with publish rights to the `@astroapps` / `@react-typed-forms` packages: run `npm login` once (credentials live in your own `~/.npmrc`). No token environment variable is needed — the repo deliberately has **no** `common/config/rush/.npmrc-publish`, because when that file exists Rush points `HOME` at `common/temp/publish-home`, npm never reads `~/.npmrc`, and publishing fails with `ENEEDAUTH` unless `NPM_AUTH_TOKEN` is set. Only add one for a CI publish
+- Run `rush update` so dependencies are installed
 
 ### Steps
 1. Merge the pull request(s) and update your local `main`
@@ -23,12 +23,12 @@ All `rush` commands must be run from `Astrolabe.TestTemplate/` (the folder conta
     - Each changed package has its `package.json` version bumped
     - Each changed package has updated `CHANGELOG.md` and `CHANGELOG.json` files
 3. Commit the changes (e.g. "Bump for publish") but don't push — step 6 pushes them
-4. Check the publish target isn't a private registry (see `.npmrc-publish` in `common/config/rush/`)
-5. Dry run `rush publish-check` (`rush publish --include-all`) and check expected packages will be published
-6. If dry run is successful, run `rush publish-commit` (which is essentially `rush publish --include-all -b main --publish`). This pushes the bump commit and git tags to `main`
+4. Check `common/config/rush/.npmrc` points at the public registry (`https://registry.npmjs.org/`)
+5. Dry run `rush publish-check` and check expected packages will be published
+6. If dry run is successful, run `rush publish-commit` (which runs `rush build`, then `rush publish --include-all -b main --publish --set-access-level public`). This pushes the bump commit and git tags to `main`
 
 ### Notes
-- `publish-check` and `publish-commit` are custom commands defined in `common/config/rush/command-line.json`. They wrap `rush publish` (preserving `XDG_CONFIG_HOME` so browser-based npm authentication works) — they do not run a build themselves; each package builds via its `prepack` script
+- `publish-check` and `publish-commit` are custom commands defined in `common/config/rush/command-line.json`. They wrap `rush publish`. `publish-commit` runs `rush build` first, so a broken build publishes nothing. Demo apps and devDependencies reference workspace packages as `workspace:*` so the install and build still work after `rush version --bump`, before the new versions are on npm
 - If publishing fails partway (expired token, network, OTP), fix the issue and re-run `rush publish-commit` — rush skips any versions already on the registry
 
 ### Final checks
