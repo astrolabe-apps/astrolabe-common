@@ -1,6 +1,13 @@
 # Change Log - @astroapps/datagrid-aria
 
-This log was last generated on Mon, 28 Sep 2026 02:55:12 GMT and should not be manually modified.
+This log was last generated on Mon, 30 Nov 2026 22:55:44 GMT and should not be manually modified.
+
+## 1.1.1
+Mon, 30 Nov 2026 22:55:44 GMT
+
+### Patches
+
+- Update rimraf dependency from 3.0.2 to 6.1.4. For consistency with other Astrolabe packages and to remove dependency on deprecated rimraf versions.
 
 ## 1.1.0
 Mon, 28 Sep 2026 02:55:12 GMT

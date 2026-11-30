@@ -1,0 +1,17 @@
+{
+  "name": "@astroapps/aria-base",
+  "entries": [
+    {
+      "version": "1.6.2",
+      "tag": "@astroapps/aria-base_v1.6.2",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 5.0.7 to 6.1.4. For consistency with other Astrolabe packages."
+          }
+        ]
+      }
+    }
+  ]
+}

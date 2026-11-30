@@ -2,6 +2,32 @@
   "name": "@react-typed-forms/schemas-mui",
   "entries": [
     {
+      "version": "12.0.1",
+      "tag": "@react-typed-forms/schemas-mui_v12.0.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 3.0.2 to 6.1.4. For consistency with other Astrolabe packages and to remove dependency on deprecated rimraf versions."
+          }
+        ],
+        "dependency": [
+          {
+            "comment": "Updating dependency \"@react-typed-forms/mui\" from `^5.0.0` to `5.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/schemas\" from `^19.0.0` to `19.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/mui\" from `^5.0.0` to `5.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/schemas\" from `^19.0.0` to `19.0.1`"
+          }
+        ]
+      }
+    },
+    {
       "version": "12.0.0",
       "tag": "@react-typed-forms/schemas-mui_v12.0.0",
       "date": "Thu, 17 Sep 2026 05:09:18 GMT",

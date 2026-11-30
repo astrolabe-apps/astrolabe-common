@@ -2,6 +2,26 @@
   "name": "@astroapps/client-msal",
   "entries": [
     {
+      "version": "4.0.1",
+      "tag": "@astroapps/client-msal_v4.0.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 5.0.5 to 6.1.4. For consistency with other Astrolabe packages."
+          }
+        ],
+        "dependency": [
+          {
+            "comment": "Updating dependency \"@astroapps/client\" from `^3.0.0` to `3.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@astroapps/client\" from `^3.0.0` to `3.0.1`"
+          }
+        ]
+      }
+    },
+    {
       "version": "4.0.0",
       "tag": "@astroapps/client-msal_v4.0.0",
       "date": "Thu, 17 Sep 2026 05:09:18 GMT",

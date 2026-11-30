@@ -1,6 +1,14 @@
 # Change Log - @react-typed-forms/schemas-rn
 
-This log was last generated on Thu, 08 Oct 2026 03:26:04 GMT and should not be manually modified.
+This log was last generated on Mon, 30 Nov 2026 22:55:44 GMT and should not be manually modified.
+
+## 3.1.1
+Mon, 30 Nov 2026 22:55:44 GMT
+
+### Patches
+
+- Update rimraf dependency from 3.0.2 to 6.1.4. For consistency with other Astrolabe packages and to remove dependency on deprecated rimraf versions.
+- Hide hidden actions in the button action renderer.
 
 ## 3.1.0
 Thu, 08 Oct 2026 03:26:04 GMT

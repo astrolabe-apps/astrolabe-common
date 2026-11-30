@@ -10,9 +10,9 @@
     "build": "tsc --noEmit"
   },
   "dependencies": {
-    "@astroapps/client": "^3.0.0",
-    "@astroapps/forms-core": "^3.0.3",
-    "@astroapps/searchstate": "^2.1.0",
+    "@astroapps/client": "^3.0.1",
+    "@astroapps/forms-core": "^3.0.4",
+    "@astroapps/searchstate": "^2.1.1",
     "expo": "~57.0.27",
     "expo-asset": "~57.0.19",
     "expo-status-bar": "~57.0.1",
@@ -48,7 +48,7 @@
     "@rn-primitives/portal": "^1.4.0",
     "@rn-primitives/switch": "^1.4.0",
     "@react-typed-forms/core": "^5.1.4",
-    "@react-typed-forms/schemas": "^19.0.0",
+    "@react-typed-forms/schemas": "^19.0.1",
     "@react-typed-forms/schemas-rn": "workspace:*",
     "nativewind": "^4.2.7",
     "class-variance-authority": "^0.7.0",

@@ -2,6 +2,18 @@
   "name": "@astroapps/prettier-plugin-evaluator",
   "entries": [
     {
+      "version": "0.1.1",
+      "tag": "@astroapps/prettier-plugin-evaluator_v0.1.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "dependency": [
+          {
+            "comment": "Updating dependency \"@astroapps/evaluator\" to `^6.3.1`"
+          }
+        ]
+      }
+    },
+    {
       "version": "0.1.0",
       "tag": "@astroapps/prettier-plugin-evaluator_v0.1.0",
       "date": "Tue, 20 Oct 2026 03:44:47 GMT",

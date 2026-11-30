@@ -2,6 +2,23 @@
   "name": "@react-typed-forms/schemas",
   "entries": [
     {
+      "version": "19.0.1",
+      "tag": "@react-typed-forms/schemas_v19.0.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 3.0.2 to 6.1.4. For consistency with other Astrolabe packages and to remove dependency on deprecated rimraf versions."
+          }
+        ],
+        "dependency": [
+          {
+            "comment": "Updating dependency \"@astroapps/forms-core\" from `^3.0.3` to `3.0.4`"
+          }
+        ]
+      }
+    },
+    {
       "version": "19.0.0",
       "tag": "@react-typed-forms/schemas_v19.0.0",
       "date": "Thu, 17 Sep 2026 05:09:18 GMT",

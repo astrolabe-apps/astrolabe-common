@@ -2,6 +2,47 @@
   "name": "@astroapps/schemas-editor",
   "entries": [
     {
+      "version": "20.0.1",
+      "tag": "@astroapps/schemas-editor_v20.0.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 5.0.5 to 6.1.4. For consistency with other Astrolabe packages."
+          }
+        ],
+        "dependency": [
+          {
+            "comment": "Updating dependency \"@astroapps/schemas-datagrid\" from `^9.0.0` to `9.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@astroapps/datagrid\" from `^1.3.0` to `1.3.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/schemas\" from `^19.0.0` to `19.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/schemas-html\" from `^6.0.0` to `6.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@astroapps/searchstate\" from `^2.1.0` to `2.1.1`"
+          },
+          {
+            "comment": "Updating dependency \"@astroapps/client\" from `^3.0.0` to `3.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/schemas\" from `^19.0.0` to `19.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@react-typed-forms/schemas-html\" from `^6.0.0` to `6.0.1`"
+          },
+          {
+            "comment": "Updating dependency \"@astroapps/client\" from `^3.0.0` to `3.0.1`"
+          }
+        ]
+      }
+    },
+    {
       "version": "20.0.0",
       "tag": "@astroapps/schemas-editor_v20.0.0",
       "date": "Thu, 17 Sep 2026 05:09:18 GMT",

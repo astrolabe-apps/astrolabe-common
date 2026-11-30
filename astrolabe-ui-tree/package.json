@@ -1,6 +1,6 @@
 {
 	"name": "@astroapps/ui-tree",
-	"version": "4.0.0",
+	"version": "4.0.1",
 	"type": "module",
 	"main": "lib/index.cjs",
 	"module": "lib/index.js",
@@ -35,7 +35,7 @@
 		"@dnd-kit/utilities": "^3.2.1",
 		"@dnd-kit/sortable": "^7.0.2",
 		"@react-typed-forms/core": "^5.1.4",
-		"@astroapps/client": "^3.0.0"
+		"@astroapps/client": "^3.0.1"
 	},
 	"devDependencies": {
 		"react": "^18.2.0 || ^19",
@@ -43,7 +43,7 @@
 		"@dnd-kit/utilities": "^3.2.1",
 		"@dnd-kit/sortable": "^7.0.2",
 		"@react-typed-forms/core": "^5.1.4",
-		"@astroapps/client": "^3.0.0",
+		"@astroapps/client": "^3.0.1",
 		"@react-typed-forms/transform": "^0.2.0",
 		"microbundle": "^0.15.1",
 		"rimraf": "^6.1.4",

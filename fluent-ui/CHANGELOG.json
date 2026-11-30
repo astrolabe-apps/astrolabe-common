@@ -2,6 +2,18 @@
   "name": "@react-typed-forms/fluent-ui",
   "entries": [
     {
+      "version": "2.0.1",
+      "tag": "@react-typed-forms/fluent-ui_v2.0.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 3.0.2 to 6.1.4. For consistency with other Astrolabe packages and to remove dependency on deprecated rimraf versions."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.0.0",
       "tag": "@react-typed-forms/fluent-ui_v2.0.0",
       "date": "Thu, 17 Sep 2026 05:09:18 GMT",

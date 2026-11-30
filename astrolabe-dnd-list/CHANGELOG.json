@@ -2,6 +2,18 @@
   "name": "@astroapps/dnd-list",
   "entries": [
     {
+      "version": "2.0.1",
+      "tag": "@astroapps/dnd-list_v2.0.1",
+      "date": "Mon, 30 Nov 2026 22:55:44 GMT",
+      "comments": {
+        "patch": [
+          {
+            "comment": "Update rimraf dependency from 5.0.5 to 6.1.4. For consistency with other Astrolabe packages."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.0.0",
       "tag": "@astroapps/dnd-list_v2.0.0",
       "date": "Thu, 17 Sep 2026 05:09:18 GMT",

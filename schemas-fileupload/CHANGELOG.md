@@ -1,6 +1,17 @@
 # Change Log - @astroapps/schemas-fileupload
 
-This log was last generated on Thu, 17 Sep 2026 05:09:18 GMT and should not be manually modified.
+This log was last generated on Mon, 30 Nov 2026 22:55:44 GMT and should not be manually modified.
+
+## 4.1.0
+Mon, 30 Nov 2026 22:55:44 GMT
+
+### Minor changes
+
+- Add show file size option to the file upload renderer.
+
+### Patches
+
+- Update rimraf dependency from 5.0.7 to 6.1.4. For consistency with other Astrolabe packages.
 
 ## 4.0.0
 Thu, 17 Sep 2026 05:09:18 GMT
