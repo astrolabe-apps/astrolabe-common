@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "packageName": "@astroapps/datagrid-search",
+      "comment": "Added a `@astroapps/datagrid-search/rx` entry: `useGridSearch`, `useClientData`, `makeGridSort` and `makeGridFilter` that read through an `@rx-controls/react` `ReadContext` and write through a `WriteContext`, for components that call `useReactive()`. Adds `@rx-controls/react` ^1.1.4 as a peer dependency (already required by `@react-typed-forms/core` v5)",
+      "type": "minor"
+    }
+  ],
+  "packageName": "@astroapps/datagrid-search"
+}

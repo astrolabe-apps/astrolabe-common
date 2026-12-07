@@ -229,30 +229,57 @@ export function makeGridFilter<
   D = unknown,
   S extends SearchRequest = SearchRequest,
 >(state: Control<S>, options: GridFilterOptions<T, D> = {}): GridFilter<T, D> {
+  // Cast because `S` is only constrained to extend SearchRequest, so
+  // `fields.filters` resolves to a union that can't be indexed by an arbitrary
+  // field name. The constraint guarantees the shape; this states it.
+  const filters = state.fields.filters as unknown as Control<SearchFilters>;
+  return gridFilterOver<T, D>(filters.value ?? {}, options, {
+    // Reading `.fields[key]` for an absent key creates the control lazily without
+    // touching the parent value, and hands back the same instance each time.
+    selected: (field) =>
+      filters.fields[field] as unknown as Control<string[] | undefined>,
+    update: (change) => {
+      filters.setValue((existing) => change((existing ?? {}) as SearchFilters));
+      // Filtering changes which rows exist, so an offset into the old result
+      // set is meaningless and may be past the end entirely.
+      state.fields.offset.value = 0;
+    },
+  });
+}
+
+/** How `gridFilterOver` reaches the filters control. */
+export interface GridFilterWriter {
+  /** Stable, writable control for one field's values. */
+  selected(field: string): Control<string[] | undefined>;
+  /**
+   * Apply `change` to the current filters and reset paging back to the first
+   * page. Called only for interaction through the `GridFilter`: a caller writing
+   * `state.fields.filters` directly is managing the search itself.
+   */
+  update(change: (existing: SearchFilters) => SearchFilters): void;
+}
+
+/**
+ * The control-free core of `makeGridFilter`: the current filters in, a writer
+ * out. The legacy and `/rx` entries differ only in how they read and write.
+ */
+export function gridFilterOver<T = any, D = unknown>(
+  current: SearchFilters,
+  options: GridFilterOptions<T, D>,
+  writer: GridFilterWriter,
+): GridFilter<T, D> {
   const {
     filterFor = defaultGetColumnFilter,
     deferApply = false,
     mode = deferApply ? "apply" : "immediate",
   } = options;
-  // Cast because `S` is only constrained to extend SearchRequest, so
-  // `fields.filters` resolves to a union that can't be indexed by an arbitrary
-  // field name. The constraint guarantees the shape; this states it.
-  const filters = state.fields.filters as unknown as Control<SearchFilters>;
-  const current = filters.value ?? {};
-
-  function selected(field: string): Control<string[] | undefined> {
-    // Reading `.fields[key]` for an absent key creates the control lazily without
-    // touching the parent value, and hands back the same instance each time.
-    return filters.fields[field] as unknown as Control<string[] | undefined>;
-  }
 
   function values(field: string): string[] {
     return current[field] ?? [];
   }
 
   function setValues(field: string, next: string[]) {
-    filters.setValue((existing) => {
-      const from = (existing ?? {}) as SearchFilters;
+    writer.update((from) => {
       if (next.length === 0) {
         if (!(field in from)) return from;
         // Delete rather than store [], so an emptied filter leaves no trace in
@@ -262,19 +289,6 @@ export function makeGridFilter<
       }
       return { ...from, [field]: next };
     });
-    resetPaging();
-  }
-
-  /**
-   * Filtering changes which rows exist, so an offset into the old result set is
-   * meaningless and may be past the end entirely. Always back to the first page.
-   *
-   * Only interaction through this object resets: a caller writing
-   * `state.fields.filters.value` directly is managing the search itself, and this
-   * stays out of the way.
-   */
-  function resetPaging() {
-    state.fields.offset.value = 0;
   }
 
   return {
@@ -286,7 +300,7 @@ export function makeGridFilter<
       const filter = filterFor(column);
       return filter ? filterFieldOf(column, filter) : undefined;
     },
-    selected,
+    selected: writer.selected,
     values,
     setValues,
     toggle: (field, value, on) => {
@@ -304,8 +318,7 @@ export function makeGridFilter<
         return;
       }
       if (Object.keys(current).length === 0) return;
-      filters.value = {};
-      resetPaging();
+      writer.update(() => ({}));
     },
   };
 }

@@ -30,7 +30,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Control } from "@react-typed-forms/core";
 import type { ColumnDef } from "@astroapps/datagrid";
-import type { SearchRequest } from "@astroapps/searchstate";
+import type { SearchFilters, SearchRequest } from "@astroapps/searchstate";
 import type { FilterOption, GridData } from "./types";
 import {
   deriveFilterOptions,
@@ -67,15 +67,33 @@ interface AsyncState {
 export function useFilterOptions<T, D = unknown>(
   args: UseFilterOptionsArgs<T, D>,
 ): FilterOptions {
-  const { column, filter, data, state, maxFilterOptions = 100 } = args;
+  const { state, ...rest } = args;
+  return useFilterOptionsOver({
+    ...rest,
+    filters: state.fields.filters.value ?? {},
+    query: state.fields.query.value,
+  });
+}
+
+/** `UseFilterOptionsArgs` with the search's current filters and query in
+ * place of its state control. */
+export interface UseFilterOptionsOverArgs<T, D>
+  extends Omit<UseFilterOptionsArgs<T, D>, "state"> {
+  filters: SearchFilters;
+  query: string | null;
+}
+
+/**
+ * The control-free core of `useFilterOptions`. Same rule on the source kind.
+ */
+export function useFilterOptionsOver<T, D = unknown>(
+  args: UseFilterOptionsOverArgs<T, D>,
+): FilterOptions {
+  const { column, filter, data, filters, query, maxFilterOptions = 100 } = args;
 
   const field = filter ? filterFieldOf(column, filter) : undefined;
   const source = filter?.options;
   const kind = source ? filterOptionSourceKind(source) : undefined;
-
-  const fields = state.fields;
-  const filters = fields.filters.value ?? {};
-  const query = fields.query.value;
 
   const [reloadCount, setReloadCount] = useState(0);
   const [async, setAsync] = useState<AsyncState>({ loading: kind === "async" });

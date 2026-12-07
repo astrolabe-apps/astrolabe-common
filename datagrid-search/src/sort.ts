@@ -106,13 +106,30 @@ export function makeGridSort<S extends SearchRequest>(
   state: Control<S>,
   options: SortOptions = {},
 ): GridSort {
+  const sortControl = state.fields.sort;
+  return gridSortOver(sortControl.value ?? [], options, (next) => {
+    sortControl.value = next;
+    // Re-sorting makes the current page meaningless — "page 5" of a different
+    // order shows unrelated rows — so paging always goes back to the start.
+    state.fields.offset.value = 0;
+  });
+}
+
+/**
+ * The control-free core of `makeGridSort`: the current sorts in, a writer out.
+ * `write` gets the next sort list and is expected to reset paging as well. The
+ * legacy and `/rx` entries differ only in how they read and write.
+ */
+export function gridSortOver(
+  sorts: string[],
+  options: SortOptions,
+  write: (next: string[]) => void,
+): GridSort {
   const {
     mode = "single",
     cycleUnsorted = false,
     newSortFirst = false,
   } = options;
-  const sortControl = state.fields.sort;
-  const sorts = sortControl.value ?? [];
 
   function fieldOf(column: ColumnDef<any, any>) {
     return column.sortField;
@@ -138,16 +155,7 @@ export function makeGridSort<S extends SearchRequest>(
       );
       const multiple =
         mode === "multiple" || (mode === "shift" && !!ev?.shiftKey);
-      sortControl.value = applySortField(
-        sorts,
-        field,
-        next,
-        multiple,
-        newSortFirst,
-      );
-      // Re-sorting makes the current page meaningless — "page 5" of a different
-      // order shows unrelated rows — so paging always goes back to the start.
-      state.fields.offset.value = 0;
+      write(applySortField(sorts, field, next, multiple, newSortFirst));
     },
   };
 }
