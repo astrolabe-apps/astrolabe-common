@@ -1,6 +1,11 @@
 # Change Log - @astroapps/datagrid-fluent-ui
 
-This log was last generated on Mon, 30 Nov 2026 22:55:44 GMT and should not be manually modified.
+This log was last generated on Mon, 07 Dec 2026 04:51:40 GMT and should not be manually modified.
+
+## 1.1.2
+Mon, 07 Dec 2026 04:51:40 GMT
+
+_Version update only_
 
 ## 1.1.1
 Mon, 30 Nov 2026 22:55:44 GMT

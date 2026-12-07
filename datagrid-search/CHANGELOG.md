@@ -1,6 +1,13 @@
 # Change Log - @astroapps/datagrid-search
 
-This log was last generated on Mon, 30 Nov 2026 22:55:44 GMT and should not be manually modified.
+This log was last generated on Mon, 07 Dec 2026 04:51:40 GMT and should not be manually modified.
+
+## 1.2.0
+Mon, 07 Dec 2026 04:51:40 GMT
+
+### Minor changes
+
+- Added a `@astroapps/datagrid-search/rx` entry: `useGridSearch`, `useClientData`, `makeGridSort` and `makeGridFilter` that read through an `@rx-controls/react` `ReadContext` and write through a `WriteContext`, for components that call `useReactive()`. Adds `@rx-controls/react` ^1.1.4 as a peer dependency (already required by `@react-typed-forms/core` v5)
 
 ## 1.1.1
 Mon, 30 Nov 2026 22:55:44 GMT

@@ -2,6 +2,21 @@
   "name": "@astroapps/datagrid-fluent-ui",
   "entries": [
     {
+      "version": "1.1.2",
+      "tag": "@astroapps/datagrid-fluent-ui_v1.1.2",
+      "date": "Mon, 07 Dec 2026 04:51:40 GMT",
+      "comments": {
+        "dependency": [
+          {
+            "comment": "Updating dependency \"@astroapps/datagrid-search\" to `1.2.0`"
+          },
+          {
+            "comment": "Updating dependency \"@astroapps/datagrid-search\" from `^1.1.1` to `1.2.0`"
+          }
+        ]
+      }
+    },
+    {
       "version": "1.1.1",
       "tag": "@astroapps/datagrid-fluent-ui_v1.1.1",
       "date": "Mon, 30 Nov 2026 22:55:44 GMT",
