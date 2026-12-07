@@ -409,6 +409,36 @@ rendering. One page and nowhere to go means dead prev/next chrome, *unless* the
 pager also carries a page-size selector, which is the only way back from a size
 that fits every row.
 
+## With `@rx-controls/react`
+
+The hooks above read `.value` while the caller renders, so they only update a
+component that `@react-typed-forms/core` tracks. A component that calls
+`useReactive()` is not tracked that way. For those, `@astroapps/datagrid-search/rx`
+has the same hooks taking the caller's `rc`:
+
+```tsx
+import { useClientData, useGridSearch } from "@astroapps/datagrid-search/rx";
+
+function Files(): Rendered {
+  const { rc, rendered } = useReactive();
+  const state = useControl<SearchRequest>({ ...defaultSearchOptions });
+  const data = useClientData(rc, state, { rows, columns });
+  const search = useGridSearch(rc, state, { columns, data });
+  return rendered(<AriaDataGrid search={search} />);
+}
+```
+
+Every read goes through `rc` and every write (a header click, a filter tick)
+through a `WriteContext`, so the component re-renders on exactly what it used.
+`makeGridSort(rc, update, state)` and `makeGridFilter(rc, update, state)` are
+there for a renderer of your own.
+
+They return the same `GridSearch` and `GridData`, so the existing renderers take
+them unchanged. Those renderers still use the `@react-typed-forms/core` API on
+`GridSearch.state` and `GridFilter.selected`, so the controls must come from a
+context that serves both — `getCompatContext()` — which is the case wherever the
+two libraries are used together.
+
 ## Testing
 
 Most of the package is plain functions over controls — `makeGridSort`,

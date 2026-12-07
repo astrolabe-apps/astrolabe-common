@@ -102,6 +102,34 @@ export function useClientData<
   D = unknown,
   S extends SearchRequest = SearchRequest,
 >(state: Control<S>, options: ClientDataOptions<T, D>): GridData<T> {
+  // Read fields individually rather than `state.value`: each is referentially
+  // stable until it actually changes, which is what makes the memo deps below
+  // meaningful.
+  //
+  // Cast because `S` is only constrained to extend SearchRequest, so its mapped
+  // fields come out optional. The constraint guarantees they're there.
+  const fields = state.fields as unknown as ControlFields<SearchRequest>;
+  return useClientRows(
+    {
+      query: fields.query.value,
+      sort: fields.sort.value,
+      filters: fields.filters.value,
+      offset: fields.offset.value,
+      length: fields.length.value,
+    },
+    options,
+  );
+}
+
+/**
+ * The control-free core of `useClientData`: the search's current field values
+ * in. Pass each field as read — they are referentially stable until they
+ * change, which is what keeps the memos below from recomputing.
+ */
+export function useClientRows<T, D = unknown>(
+  request: SearchRequest,
+  options: ClientDataOptions<T, D>,
+): GridData<T> {
   const {
     rows,
     columns,
@@ -112,19 +140,7 @@ export function useClientData<
     getColumnFilter = defaultGetColumnFilter,
     searchColumns,
   } = options;
-
-  // Read fields individually rather than `state.value`: each is referentially
-  // stable until it actually changes, which is what makes the memo deps below
-  // meaningful.
-  //
-  // Cast because `S` is only constrained to extend SearchRequest, so its mapped
-  // fields come out optional. The constraint guarantees they're there.
-  const fields = state.fields as unknown as ControlFields<SearchRequest>;
-  const query = fields.query.value;
-  const sort = fields.sort.value;
-  const filters = fields.filters.value;
-  const offset = fields.offset.value;
-  const length = fields.length.value;
+  const { query, sort, filters, offset, length } = request;
 
   const filterFor = useMemo(
     () => columnFilterResolver(columns, getColumnFilter),
