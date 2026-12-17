@@ -1,3 +1,6 @@
+using FsCheck;
+using FsCheck.Fluent;
+
 namespace Astrolabe.Evaluator.Test;
 
 /// <summary>
@@ -521,6 +524,74 @@ public class PrintExprTests
     {
         var expr = new CallExpr("noArgs", []);
         Assert.Equal("$noArgs()", expr.Print());
+    }
+
+    // let/lambda bodies extend to the end of the expression, so they must be
+    // bracketed whenever they appear as an operand.
+    [Theory]
+    [InlineData("(let $a := 1 in $a) + $a")]
+    [InlineData("(let $w := $W * 2 in $w) + $M")]
+    [InlineData("$a + (let $b := 1 in $b) + $c")]
+    [InlineData("(let $m := $max($xs) in $m > 9) ? \"A\" : \"B\"")]
+    [InlineData("-(let $a := 1 in $a) + 2")]
+    [InlineData("!(let $a := true in $a) and $b")]
+    [InlineData("(let $a := $xs in $a)[0]")]
+    [InlineData("(let $a := $obj in $a).prop")]
+    [InlineData("($x => $x) + 1")]
+    [InlineData("(($x => $x) ? 1 : 2) + 3")]
+    [InlineData("($x => $x).prop")]
+    public void RoundTrips_LetAndLambdaAsOperand(string input)
+    {
+        TestRoundTrip(input);
+    }
+
+    [Theory]
+    [InlineData("$f(let $a := 1 in $a, $x => $x + 1)")]
+    [InlineData("[let $a := 1 in $a, $x => $x]")]
+    [InlineData("{a: let $a := 1 in $a, b: $x => $x}")]
+    [InlineData("`v: {let $a := 1 in $a}`")]
+    [InlineData("let $a := 1 in $a + 1")]
+    [InlineData("$x => $x + 1")]
+    public void Prints_LetAndLambdaWithoutBrackets_WhenDelimited(string input)
+    {
+        TestRoundTrip(input);
+        Assert.Equal(input, ExprParser.Parse(input).Print());
+    }
+
+    [Fact]
+    public void Prints_LetWithNoVarsAsItsBody()
+    {
+        var expr = new CallExpr("*", [
+            new LetExpr([], new CallExpr("+", [new VarExpr("a"), new VarExpr("b")])),
+            new VarExpr("c")
+        ]);
+        Assert.Equal("($a + $b) * $c", expr.Print());
+    }
+
+    [Theory]
+    [InlineData("(a ?? b) or c")]
+    [InlineData("a ?? (b or c)")]
+    [InlineData("(a ?? b) and c")]
+    [InlineData("a.(b + c)")]
+    public void RoundTrips_OperatorPrecedenceEdgeCases(string input)
+    {
+        TestRoundTrip(input);
+    }
+
+    [Fact]
+    public void RoundTrips_GeneratedExpressions()
+    {
+        Prop.ForAll(
+                PrintableExprGen.EvalExpr.ToArbitrary(),
+                expr =>
+                {
+                    var printed = expr.Print();
+                    var reparsed = ExprParser.Parse(printed);
+                    Assert.True(
+                        expr.ToNormalString() == reparsed.ToNormalString(),
+                        $"Printed: {printed}\nExpected: {expr.ToNormalString()}\nActual:   {reparsed.ToNormalString()}");
+                })
+            .Check(Config.QuickThrowOnFailure.WithMaxTest(2000));
     }
 
     [Fact]
