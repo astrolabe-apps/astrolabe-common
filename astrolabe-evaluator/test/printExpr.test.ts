@@ -1,9 +1,11 @@
 import { describe, expect, test } from "vitest";
+import fc from "fast-check";
 import { printExpr } from "../src/printExpr";
 import { parseEval } from "../src/parseEval";
 import {
   ArrayExpr,
   CallExpr,
+  EvalExpr,
   LambdaExpr,
   LetExpr,
   PropertyExpr,
@@ -756,6 +758,165 @@ describe("printExpr", () => {
       testRoundTrip("{x: 1, y: 2}.x");
       testRoundTrip("[1, 2, 3][0]");
       testRoundTrip("x > 0 ? {value: x} : {value: 0}");
+    });
+  });
+
+  describe("brackets", () => {
+    function roundTrip(input: string) {
+      const parsed1 = parseEval(input);
+      const printed = printExpr(parsed1);
+      expect(toNormalString(parseEval(printed))).toBe(toNormalString(parsed1));
+      return printed;
+    }
+
+    // let/lambda bodies extend to the end of the expression, so they must be
+    // bracketed whenever they appear as an operand.
+    test.each([
+      "(let $a := 1 in $a) + $a",
+      "(let $w := $W * 2 in $w) + $M",
+      "$a + (let $b := 1 in $b) + $c",
+      '(let $m := $max($xs) in $m > 9) ? "A" : "B"',
+      "-(let $a := 1 in $a) + 2",
+      "!(let $a := true in $a) and $b",
+      "(let $a := $xs in $a)[0]",
+      "(let $a := $obj in $a).prop",
+      "($x => $x) + 1",
+      "(($x => $x) ? 1 : 2) + 3",
+      "($x => $x).prop",
+    ])("round-trips let/lambda as operand: %s", (input) => {
+      roundTrip(input);
+    });
+
+    test.each([
+      "$f(let $a := 1 in $a, $x => $x + 1)",
+      "[let $a := 1 in $a, $x => $x]",
+      "{a: let $a := 1 in $a, b: $x => $x}",
+      "`v: {let $a := 1 in $a}`",
+      "let $a := 1 in $a + 1",
+      "$x => $x + 1",
+    ])("prints let/lambda without brackets when delimited: %s", (input) => {
+      expect(roundTrip(input)).toBe(input);
+    });
+
+    test("prints let with no variables as its body", () => {
+      const expr: CallExpr = {
+        type: "call",
+        function: "*",
+        args: [
+          {
+            type: "let",
+            variables: [],
+            expr: {
+              type: "call",
+              function: "+",
+              args: [
+                { type: "var", variable: "a" },
+                { type: "var", variable: "b" },
+              ],
+            },
+          },
+          { type: "var", variable: "c" },
+        ],
+      };
+      expect(printExpr(expr)).toBe("($a + $b) * $c");
+    });
+
+    test.each([
+      "(a ?? b) or c",
+      "a ?? (b or c)",
+      "(a ?? b) and c",
+      "a.(b + c)",
+      "(a = b) < c",
+      "a = (b < c)",
+    ])("round-trips operator precedence edge case: %s", (input) => {
+      roundTrip(input);
+    });
+
+    test.each([
+      ["!x", "!x"],
+      ["!(a and b)", "!(a and b)"],
+      ["-x", "-x"],
+      ["-x * 2", "-x * 2"],
+      ["-(a + b)", "-(a + b)"],
+    ])("prints unary operators: %s", (input, expected) => {
+      expect(roundTrip(input)).toBe(expected);
+    });
+
+    // Port of PrintableExprGen.cs: expressions in the shape the parser produces
+    const identArb = fc.constantFrom("a", "b", "x", "y", "items");
+    const termArb: fc.Arbitrary<EvalExpr> = fc.oneof(
+      fc.constantFrom<EvalExpr>(
+        { type: "value", value: null },
+        { type: "value", value: true },
+        { type: "value", value: false },
+      ),
+      fc.nat(1000).map((value): EvalExpr => ({ type: "value", value })),
+      fc
+        .constantFrom("", "hello", "a b", 'quote"d', "back\\slash", "line\nbreak", "{brace}")
+        .map((value): EvalExpr => ({ type: "value", value })),
+      identArb.map((variable): EvalExpr => ({ type: "var", variable })),
+      identArb.map((property): EvalExpr => ({ type: "property", property })),
+    );
+    const binaryOpArb = fc.constantFrom(
+      "+", "-", "*", "/", "%", "=", "!=", "<", "<=", ">", ">=", "and", "or", "??",
+    );
+    const call = (fn: string, args: EvalExpr[]): EvalExpr => ({
+      type: "call",
+      function: fn,
+      args,
+    });
+    // A number next to '.' lexes as a decimal (e.g. "1.b", "x.2"), so keep them apart
+    const safeDotOperands = ([l, r]: [EvalExpr, EvalExpr]) =>
+      !/\d$/.test(printExpr(l)) && !/^\d/.test(printExpr(r));
+
+    const { expr: printableExprArb } = fc.letrec<{ expr: EvalExpr }>((tie) => {
+      const sub = tie("expr");
+      return {
+        expr: fc.oneof(
+          { depthSize: "small", maxDepth: 5 },
+          termArb,
+          fc.tuple(binaryOpArb, sub, sub).map(([op, l, r]) => call(op, [l, r])),
+          fc.tuple(sub, sub).filter(safeDotOperands).map((a) => call(".", a)),
+          fc.tuple(sub, sub, sub).map((a) => call("?", a)),
+          fc.tuple(sub, sub).map((a) => call("[", a)),
+          sub.map((e) => call("!", [e])),
+          sub.map((e) => call("-", [{ type: "value", value: 0 }, e])),
+          fc
+            .tuple(fc.constantFrom("f", "sum"), fc.array(sub, { maxLength: 3 }))
+            .map(([f, args]) => call(f, args)),
+          fc
+            .array(sub, { maxLength: 3 })
+            .map((values): EvalExpr => ({ type: "array", values })),
+          fc
+            .array(fc.tuple(identArb, sub), { maxLength: 2 })
+            .map((kvs) =>
+              call("object", kvs.flatMap(([k, v]): EvalExpr[] => [{ type: "value", value: k }, v])),
+            ),
+          fc
+            .tuple(
+              fc.array(fc.tuple(identArb, sub), { minLength: 1, maxLength: 2 }),
+              sub,
+            )
+            .map(([vars, expr]): EvalExpr => ({
+              type: "let",
+              variables: vars.map(([v, e]) => [{ type: "var", variable: v }, e]),
+              expr,
+            })),
+          fc
+            .tuple(identArb, sub)
+            .map(([variable, expr]): EvalExpr => ({ type: "lambda", variable, expr })),
+        ),
+      };
+    });
+
+    test("round-trips generated expressions", () => {
+      fc.assert(
+        fc.property(printableExprArb, (expr) => {
+          const printed = printExpr(expr);
+          expect(toNormalString(parseEval(printed))).toBe(toNormalString(expr));
+        }),
+        { numRuns: 2000 },
+      );
     });
   });
 });

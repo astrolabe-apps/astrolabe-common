@@ -7,21 +7,36 @@ public static class PrintExpr
     // Operator precedence levels (higher number = higher precedence)
     private static class Precedence
     {
+        public const int Binding = 0;    // let ... in, $x => (body extends to the end)
         public const int Ternary = 1;    // ? :
-        public const int Or = 2;         // or
-        public const int And = 3;        // and
-        public const int Rel = 4;        // <, >, =, !=, <=, >=
-        public const int Plus = 5;       // +, -
-        public const int Times = 6;      // *, /, %
-        public const int Map = 7;        // .
-        public const int Filter = 8;     // [...]
-        public const int Prefix = 9;     // unary !, +, -
-        public const int Call = 10;      // function calls
+        public const int Default = 2;    // ??
+        public const int Or = 3;         // or
+        public const int And = 4;        // and
+        public const int Rel = 5;        // <, >, =, !=, <=, >=
+        public const int Plus = 6;       // +, -
+        public const int Times = 7;      // *, /, %
+        public const int Map = 8;        // .
+        public const int Filter = 9;     // [...]
+        public const int Prefix = 10;    // unary !, +, -
+        public const int Call = 11;      // function calls
     }
 
     private static int GetPrecedence(EvalExpr expr)
     {
-        if (expr is not CallExpr call) return Precedence.Call; // atoms have highest precedence
+        switch (expr)
+        {
+            // A let with no variables prints as its body
+            case LetExpr letExpr when !letExpr.Vars.Any():
+                return GetPrecedence(letExpr.In);
+            case LetExpr or LambdaExpr:
+                return Precedence.Binding;
+            case not CallExpr:
+                return Precedence.Call; // atoms have highest precedence
+            case CallExpr { Function: "-", Args: [ValueExpr { Value: 0 }, _] }:
+            case CallExpr { Function: "!", Args.Count: 1 }:
+                return Precedence.Prefix;
+        }
+        var call = (CallExpr)expr;
 
         return call.Function switch
         {
@@ -33,7 +48,7 @@ public static class PrintExpr
             "*" or "/" or "%" => Precedence.Times,
             "." => Precedence.Map,
             "[" => Precedence.Filter,
-            "??" => Precedence.Or, // default operator
+            "??" => Precedence.Default,
             _ => Precedence.Call
         };
     }
@@ -166,8 +181,11 @@ public static class PrintExpr
     {
         var precedence = GetPrecedence(callExpr);
         // Left-associative: left operand needs parens if lower precedence,
-        // right operand needs parens if lower or equal precedence
-        return $"{PrintWithParens(left, precedence)}{op}{PrintWithParens(right, precedence + 1)}";
+        // right operand needs parens if lower or equal precedence.
+        // Comparisons nested in comparisons are always bracketed: the C# grammar binds
+        // <,>,<=,>= tighter than =,!= while the TS grammar treats them as one level.
+        var leftPrecedence = precedence == Precedence.Rel ? precedence + 1 : precedence;
+        return $"{PrintWithParens(left, leftPrecedence)}{op}{PrintWithParens(right, precedence + 1)}";
     }
 
     public static string? InfixFunc(string func)

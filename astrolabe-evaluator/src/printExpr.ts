@@ -1,21 +1,44 @@
 import { CallExpr, EvalExpr, Path, ValueExpr } from "./ast";
 
 // Operator precedence levels (higher number = higher precedence)
+// Keep in sync with Astrolabe.Evaluator/PrintExpr.cs
 const PRECEDENCE = {
+  binding: 0,    // let ... in, $x => (body extends to the end)
   ternary: 1,    // ? :
-  or: 2,         // or
-  and: 3,        // and
-  rel: 4,        // <, >, =, !=, <=, >=
-  plus: 5,       // +, -
-  times: 6,      // *, /, %
-  map: 7,        // .
-  filter: 8,     // [...]
-  prefix: 9,     // unary !, +, -
-  call: 10,      // function calls
+  default: 2,    // ??
+  or: 3,         // or
+  and: 4,        // and
+  rel: 5,        // <, >, =, !=, <=, >=
+  plus: 6,       // +, -
+  times: 7,      // *, /, %
+  map: 8,        // .
+  filter: 9,     // [...]
+  prefix: 10,    // unary !, +, -
+  call: 11,      // function calls
 };
 
+function isUnaryMinus(expr: CallExpr): boolean {
+  const [first] = expr.args;
+  return (
+    expr.function === "-" &&
+    expr.args.length === 2 &&
+    first.type === "value" &&
+    first.value === 0
+  );
+}
+
 function getPrecedence(expr: EvalExpr): number {
+  if (expr.type === "let") {
+    // A let with no variables prints as its body
+    return expr.variables.length === 0
+      ? getPrecedence(expr.expr)
+      : PRECEDENCE.binding;
+  }
+  if (expr.type === "lambda") return PRECEDENCE.binding;
   if (expr.type === "call") {
+    if (isUnaryMinus(expr)) return PRECEDENCE.prefix;
+    if (expr.function === "!" && expr.args.length === 1)
+      return PRECEDENCE.prefix;
     switch (expr.function) {
       case "?": return PRECEDENCE.ternary;
       case "or": return PRECEDENCE.or;
@@ -33,7 +56,7 @@ function getPrecedence(expr: EvalExpr): number {
       case "%": return PRECEDENCE.times;
       case ".": return PRECEDENCE.map;
       case "[": return PRECEDENCE.filter;
-      case "??": return PRECEDENCE.or; // default operator, similar precedence to or
+      case "??": return PRECEDENCE.default;
       default: return PRECEDENCE.call;
     }
   }
@@ -112,7 +135,7 @@ export function printCall(call: CallExpr) {
 
   switch (call.function) {
     case ".":
-      return `${printWithParens(args[0], precedence)}.${printExpr(args[1])}`;
+      return `${printWithParens(args[0], precedence)}.${printWithParens(args[1], precedence + 1)}`;
     case "[":
       return `${printWithParens(args[0], precedence)}[${printExpr(args[1])}]`;
     case "?":
@@ -150,8 +173,15 @@ export function printCall(call: CallExpr) {
         return result;
       }
       return `\$${call.function}(${args.map(printExpr).join(", ")})`;
-    case "+":
+    case "!":
+      if (args.length === 1)
+        return `!${printWithParens(args[0], PRECEDENCE.prefix)}`;
+      return `\$${call.function}(${args.map(printExpr).join(", ")})`;
     case "-":
+      if (isUnaryMinus(call))
+        return `-${printWithParens(args[1], PRECEDENCE.prefix)}`;
+    // falls through
+    case "+":
     case "*":
     case "/":
     case "%":
@@ -165,8 +195,12 @@ export function printCall(call: CallExpr) {
     case "or":
     case "??":
       // Left-associative operators: left operand needs parens if lower precedence,
-      // right operand needs parens if lower or equal precedence
-      return `${printWithParens(args[0], precedence)} ${call.function} ${printWithParens(args[1], precedence + 1)}`;
+      // right operand needs parens if lower or equal precedence.
+      // Comparisons nested in comparisons are always bracketed: the C# grammar binds
+      // <,>,<=,>= tighter than =,!= while the TS grammar treats them as one level.
+      const leftPrecedence =
+        precedence === PRECEDENCE.rel ? precedence + 1 : precedence;
+      return `${printWithParens(args[0], leftPrecedence)} ${call.function} ${printWithParens(args[1], precedence + 1)}`;
     default:
       return `\$${call.function}(${args.map(printExpr).join(", ")})`;
   }
