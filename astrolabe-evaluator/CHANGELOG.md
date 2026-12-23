@@ -1,6 +1,13 @@
 # Change Log - @astroapps/evaluator
 
-This log was last generated on Mon, 30 Nov 2026 22:55:44 GMT and should not be manually modified.
+This log was last generated on Wed, 23 Dec 2026 22:33:31 GMT and should not be manually modified.
+
+## 6.3.2
+Wed, 23 Dec 2026 22:33:31 GMT
+
+### Patches
+
+- Fix printExpr dropping brackets so printed expressions parse back unchanged: bracket let and lambda expressions used as operands, give ?? its own precedence below or, bracket comparisons nested in comparisons, and bracket the right operand of '.'. Unary ! and - now print as !x and -x.
 
 ## 6.3.1
 Mon, 30 Nov 2026 22:55:44 GMT
