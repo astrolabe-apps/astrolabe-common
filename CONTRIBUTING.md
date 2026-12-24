@@ -1,6 +1,6 @@
 # Contributing to Astrolabe Common (@astroapps packages)
 
-All `rush` commands must be run from `Astrolabe.TestTemplate/` (the folder containing `rush.json`). Paths like `common/config/rush/` below are relative to it.
+`rush` commands can be run from any folder in the repository. Paths like `common/config/rush/` below are relative to the repository root.
 
 ## Making changes
 1. Fork https://github.com/astrolabe-apps/astrolabe-common
@@ -8,6 +8,8 @@ All `rush` commands must be run from `Astrolabe.TestTemplate/` (the folder conta
 3. Make the required changes
 4. Run `rush change` and describe changes, choose semver major/minor/patch etc (Claude is good at it). Commit as part of your changes
 5. Create pull request targeting upstream
+
+To try a change in another app before it's published, see [docs/local-development.md](./docs/local-development.md).
 
 ## Publishing to npm (maintainers)
 

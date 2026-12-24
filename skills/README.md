@@ -64,5 +64,5 @@ Each skill enables Claude Code to:
 ## Related Documentation
 
 - [CLAUDE.md](../CLAUDE.md) - Development guidelines for this repository
-- [BEST-PRACTICES.md](../BEST-PRACTICES.md) - Coding standards
+- [BEST-PRACTICES.md](../docs/BEST-PRACTICES.md) - Coding standards
 - Individual library README files in their respective directories
