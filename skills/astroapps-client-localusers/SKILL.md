@@ -677,6 +677,6 @@ interface CustomSignup { // Missing required fields
 ## Package Information
 
 - **Package**: `@astroapps/client-localusers`
-- **Path**: `astrolabe-client-localusers/`
+- **Path**: `npm/client/client-localusers/`
 - **Published to**: npm
 - **Version**: 1.0.0+

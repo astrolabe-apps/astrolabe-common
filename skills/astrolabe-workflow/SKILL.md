@@ -344,6 +344,6 @@ foreach (var id in allIds)
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.Workflow/`
+- **Path**: `dotnet/forms/Astrolabe.Workflow/`
 - **Project File**: `Astrolabe.Workflow.csproj`
 - **Namespace**: `Astrolabe.Workflow`

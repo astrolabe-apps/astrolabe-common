@@ -1,6 +1,6 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="genschemas" type="js.build_tools.npm" nameIsGenerated="true">
-    <package-json value="$PROJECT_DIR$/forms/core/package.json" />
+    <package-json value="$PROJECT_DIR$/npm/schemas/forms-core/package.json" />
     <command value="run" />
     <scripts>
       <script value="genschemas" />

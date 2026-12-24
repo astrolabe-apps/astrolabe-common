@@ -521,6 +521,6 @@ await fetch("/api/data", {
 ## Package Information
 
 - **Package**: `@astroapps/client`
-- **Path**: `astrolabe-client/`
+- **Path**: `npm/client/client/`
 - **Published to**: npm
 - **Version**: 2.6.0+

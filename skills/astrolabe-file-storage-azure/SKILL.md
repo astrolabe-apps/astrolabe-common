@@ -300,6 +300,6 @@ newUpload: async uploadInfo =>
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.FileStorage.Azure/`
+- **Path**: `dotnet/services/Astrolabe.FileStorage.Azure/`
 - **Project File**: `Astrolabe.FileStorage.Azure.csproj`
 - **Namespace**: `Astrolabe.FileStorage.Azure`

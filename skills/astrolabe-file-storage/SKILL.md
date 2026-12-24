@@ -250,6 +250,6 @@ if (!allowedTypes.Contains(file.ContentType) ||
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.FileStorage/`
+- **Path**: `dotnet/services/Astrolabe.FileStorage/`
 - **Project File**: `Astrolabe.FileStorage.csproj`
 - **Namespace**: `Astrolabe.FileStorage`

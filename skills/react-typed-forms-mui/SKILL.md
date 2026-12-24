@@ -512,6 +512,6 @@ function FormWithIcons() {
 ## Package Information
 
 - **Package**: `@react-typed-forms/mui`
-- **Path**: `mui/`
+- **Path**: `npm/ui/mui/`
 - **Published to**: npm
 - **GitHub**: https://github.com/doolse/react-typed-forms

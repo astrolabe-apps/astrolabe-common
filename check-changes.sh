@@ -1,17 +1,21 @@
 #!/bin/bash
 # Check which published packages have changes since their last published tag.
 # Tag format: @scope/package-name_vX.Y.Z
-# Project folders in rush.json are relative to Astrolabe.TestTemplate/
+# Each package is compared with the folder it had at the tag, so moving a package
+# doesn't count as a change.
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
-RUSH_JSON="$REPO_ROOT/Astrolabe.TestTemplate/rush.json"
+# rush.json was in this folder before it moved to the repository root
+OLD_RUSH_DIR="Astrolabe.TestTemplate"
 
-# Parse rush.json using Node.js (strip JSON5 comments respecting strings)
-packages=$(node --input-type=module -e "
-import { readFileSync } from 'fs';
-const text = readFileSync('$RUSH_JSON', 'utf8');
+# Read a rush.json on stdin and print package|folder|published, with folders relative to
+# the repository root. $1 is the folder it came from (strips JSON5 comments respecting strings)
+list_projects() {
+    RUSH_DIR="$1" node -e "
+const { posix } = require('path');
+const text = require('fs').readFileSync(0, 'utf8');
 // Strip comments while respecting string literals
 let result = '', i = 0;
 while (i < text.length) {
@@ -37,11 +41,28 @@ while (i < text.length) {
 result = result.replace(/,(\s*[}\]])/g, '\$1');
 const data = JSON.parse(result);
 for (const p of data.projects) {
-  if (p.shouldPublish || p.versionPolicyName) {
-    console.log(p.packageName + '|' + p.projectFolder);
-  }
+  const folder = posix.join(process.env.RUSH_DIR, p.projectFolder);
+  console.log([p.packageName, folder, !!(p.shouldPublish || p.versionPolicyName)].join('|'));
 }
-")
+"
+}
+
+packages=$(list_projects . < "$REPO_ROOT/rush.json" | awk -F'|' '$3 == "true" { print $1 "|" $2 }')
+
+# List a package's files that differ between a tag and HEAD
+changed_since() {
+    local tag=$1 pkg_name=$2 folder=$3 rush_dir=. rush_json=rush.json old_folder
+    if ! git -C "$REPO_ROOT" cat-file -e "$tag:rush.json" 2>/dev/null; then
+        rush_dir=$OLD_RUSH_DIR
+        rush_json=$OLD_RUSH_DIR/rush.json
+    fi
+    old_folder=$(git -C "$REPO_ROOT" show "$tag:$rush_json" | list_projects "$rush_dir" | awk -F'|' -v pkg="$pkg_name" '$1 == pkg { print $2 }')
+    if [ -n "$old_folder" ] && git -C "$REPO_ROOT" cat-file -e "$tag:$old_folder" 2>/dev/null; then
+        git -C "$REPO_ROOT" diff --name-only "$tag:$old_folder" "HEAD:$folder"
+    else
+        git -C "$REPO_ROOT" ls-tree -r --name-only "HEAD:$folder"
+    fi
+}
 
 # Find the most recent publish tag by date across all packages
 latest_publish_tag=""
@@ -74,9 +95,6 @@ unchanged=()
 no_tag=()
 
 while IFS='|' read -r pkg_name project_folder; do
-    abs_folder="$(cd "$REPO_ROOT/Astrolabe.TestTemplate/$project_folder" && pwd)"
-    rel_folder="${abs_folder#$REPO_ROOT/}"
-
     # Find this package's own latest tag
     tag_pattern="${pkg_name}_v*"
     own_tag=$(git -C "$REPO_ROOT" tag --list "$tag_pattern" --sort=-v:refname | head -1 || true)
@@ -87,15 +105,15 @@ while IFS='|' read -r pkg_name project_folder; do
     fi
 
     # Check changes since latest publish across all packages
-    changed_files_latest=$(git -C "$REPO_ROOT" diff --name-only "$latest_publish_tag"..HEAD -- "$rel_folder")
+    changed_files_latest=$(changed_since "$latest_publish_tag" "$pkg_name" "$project_folder")
 
     if [ -n "$changed_files_latest" ]; then
         changed_latest+=("$pkg_name@$version|$changed_files_latest")
     elif [ -z "$own_tag" ]; then
-        no_tag+=("$pkg_name ($rel_folder)")
+        no_tag+=("$pkg_name ($project_folder)")
     else
         # Not changed since latest publish - check against own tag
-        changed_files_own=$(git -C "$REPO_ROOT" diff --name-only "$own_tag"..HEAD -- "$rel_folder")
+        changed_files_own=$(changed_since "$own_tag" "$pkg_name" "$project_folder")
         if [ -n "$changed_files_own" ]; then
             changed_own+=("$pkg_name@$version|$changed_files_own")
         else

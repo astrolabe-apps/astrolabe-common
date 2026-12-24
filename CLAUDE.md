@@ -29,22 +29,18 @@ dotnet build Astrolabe.Common.sln
 dotnet test
 
 # Build specific project
-dotnet build Astrolabe.Common/Astrolabe.Common.csproj
+dotnet build dotnet/core/Astrolabe.Common/Astrolabe.Common.csproj
 ```
 
 ### TypeScript/React Packages (Rush Monorepo)
-**Note:** The Rush workspace root is `Astrolabe.TestTemplate` — that's where `rush.json` and
-`common/` (config, temp, changes) live. Rush walks up to find `rush.json`, so `rush` commands work
-from that directory or any subdirectory of it, but not from the repository root.
+The Rush workspace root is the repository root, where `rush.json` and `common/` (config, temp,
+changes) live. `rush` commands work from any folder in the repository.
 
-Most of the 41 projects live at the repository root (`astrolabe-client`, `astrolabe-ui`,
-`astrolabe-storybook`, ...) and are referenced from `rush.json` by relative path. The exception is
-the demo sites under `Astrolabe.TestTemplate/ClientApp/sites/`.
+The published packages live under `npm/`, grouped by area, and Storybook is in `apps/storybook`.
+`rush.json` refers to them by relative path. The demo sites are under
+`apps/TestTemplate/ClientApp/`.
 
 ```bash
-# Navigate to the rush workspace
-cd Astrolabe.TestTemplate
-
 # Build all TypeScript packages
 rush build
 
@@ -64,15 +60,14 @@ rush update
 rush lint
 ```
 
-`rushx` runs a package's own scripts and must be run from that package's directory, which for most
-packages is at the repository root:
+`rushx` runs a package's own scripts and must be run from that package's directory:
 
 ```bash
-cd astrolabe-storybook && rushx dev        # Next.js dev server
-cd astrolabe-storybook && rushx storybook  # Storybook on port 6007
+cd apps/storybook && rushx dev        # Next.js dev server
+cd apps/storybook && rushx storybook  # Storybook on port 6007
 
 # The formServer demo site, which Astrolabe.TestTemplate proxies to in development
-cd Astrolabe.TestTemplate/ClientApp/sites/formServer && rushx dev   # Next.js on port 8000
+cd apps/TestTemplate/ClientApp/sites/formServer && rushx dev   # Next.js on port 8000
 ```
 
 ### Key Rush Commands
@@ -80,8 +75,12 @@ cd Astrolabe.TestTemplate/ClientApp/sites/formServer && rushx dev   # Next.js on
 - `rush test` - Run tests across all packages with coverage
 - `rush update` - Install/update dependencies for all packages
 - `rush change` - Record a change file for each modified published package; they land in
-  `Astrolabe.TestTemplate/common/changes/<package>/<branch>_<timestamp>.json` and drive version bumps
+  `common/changes/<package>/<branch>_<timestamp>.json` and drive version bumps
+- `rush watch` - Rebuild packages as they change
 - `rushx <command>` - Run package-specific scripts from a package directory (e.g., `rushx dev`, `rushx storybook`)
+
+To work on a package from inside another app with hot reload, see
+[docs/local-development.md](./docs/local-development.md).
 
 ## Project Structure
 
@@ -99,11 +98,19 @@ cd Astrolabe.TestTemplate/ClientApp/sites/formServer && rushx dev   # Next.js on
 - Peer dependencies on React 18+ and @react-typed-forms
 
 ### Key Directories
-- `Astrolabe.*` - .NET library projects
-- `astrolabe-*` - TypeScript packages (kebab-case)
-- `schemas-*` - Schema-specific UI implementations
-- `core/` - Core @react-typed-forms library
-- `astrolabe-storybook/` - Storybook documentation site
+- `npm/` - TypeScript packages. Folders are named after the package, without the scope
+  - `client/` - API client, Next.js, local users and MSAL support, search state
+  - `schemas/` - `forms-core`, `schemas` and the `schemas-*` renderers
+  - `designer/` - form editors and `forms-app`
+  - `ui/` - `ui`, `ui-tree`, `aria-*`, `mui`, `fluent-ui`, `dnd-list`
+  - `datagrid/` - `datagrid` and its search, aria and Fluent UI packages
+  - `evaluator/` - `evaluator`, its CodeMirror and Prettier support, and `validation`
+- `dotnet/` - .NET projects, with tests next to the project they cover
+  - `core/`, `schemas/`, `forms/`, `evaluator/`, `data/`, `services/`
+- `apps/storybook/` - Storybook documentation site
+- `apps/TestTemplate/` - Test server (`Astrolabe.TestTemplate`) and demo sites
+- `common/` - Rush configuration, change files and the lockfile
+- `skills/` - Claude Code skills for apps that use these libraries
 
 ## Development Patterns
 
@@ -117,9 +124,9 @@ Uses @react-typed-forms for type-safe form state with validation. Components fol
 The .NET `ControlEditor` and reactive control system (`Control.MakeComputed()`) manage automatic updates for form state properties. Once reactive computations are set up in FormStateNode initialization, they automatically track dependencies and update when values change. **No manual flushing, update calls, or refresh operations are needed** - the reactive system handles all updates automatically.
 
 ### Component Architecture
-- Base components in `astrolabe-ui` using Radix UI primitives
+- Base components in `npm/ui/ui` using Radix UI primitives
 - Specialized implementations in `schemas-*` packages
-- MUI integration via `mui/` package
+- MUI integration via the `npm/ui/mui` package
 - Accessibility support built-in with ARIA attributes
 
 ### Testing Strategy
@@ -134,10 +141,10 @@ The .NET `ControlEditor` and reactive control system (`Control.MakeComputed()`) 
 
 ## Common Tasks
 
-When working with forms, use the @react-typed-forms pattern with `useControl` and `Finput` components. When adding new UI components, follow the existing patterns in `astrolabe-ui` and create schema-specific versions if needed.
+When working with forms, use the @react-typed-forms pattern with `useControl` and `Finput` components. When adding new UI components, follow the existing patterns in `npm/ui/ui` and create schema-specific versions if needed.
 
 For .NET development, follow the existing nullable reference type patterns and use the common utilities in `Astrolabe.Common` for list editing and reflection tasks.
 
 ## Best Practices
 
-For comprehensive development guidelines and coding standards, see [BEST-PRACTICES.md](./BEST-PRACTICES.md).
+For comprehensive development guidelines and coding standards, see [BEST-PRACTICES.md](./docs/BEST-PRACTICES.md).

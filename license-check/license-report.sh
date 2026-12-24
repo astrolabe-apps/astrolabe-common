@@ -162,6 +162,10 @@ process_solution_file() {
 
     # Only check for rush.json if no rush.json or package.json was explicitly provided
     if [ "$CHECK_CSPROJ_DIRS" = true ]; then
+        if [ -f "$SOLUTION_DIR/rush.json" ]; then
+            process_rush_file "$SOLUTION_DIR/rush.json"
+        fi
+
         echo "Extracting .csproj files from solution..."
 
         # Extract all .csproj files from the solution

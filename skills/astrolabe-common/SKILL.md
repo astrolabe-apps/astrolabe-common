@@ -209,6 +209,6 @@ foreach (var item in items)
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.Common/`
+- **Path**: `dotnet/core/Astrolabe.Common/`
 - **Project File**: `Astrolabe.Common.csproj`
 - **Namespace**: `Astrolabe.Common`

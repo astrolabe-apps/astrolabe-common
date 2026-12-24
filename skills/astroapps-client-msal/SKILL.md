@@ -445,6 +445,6 @@ cache: {
 ## Package Information
 
 - **Package**: `@astroapps/client-msal`
-- **Path**: `astrolabe-client-msal/`
+- **Path**: `npm/client/client-msal/`
 - **Published to**: npm
 - **Version**: 3.0.0+
