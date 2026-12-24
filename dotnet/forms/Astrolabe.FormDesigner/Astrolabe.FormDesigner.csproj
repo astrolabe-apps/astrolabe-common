@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <Version>0.1.0</Version>
+        <Description>Form, table, and export definition CRUD abstractions with search and minimal API endpoints</Description>
+        <PackageTags>forms, definitions, schema</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\data\Astrolabe.SearchState\Astrolabe.SearchState.csproj" />
+        <ProjectReference Include="..\..\core\Astrolabe.Common\Astrolabe.Common.csproj" />
+        <ProjectReference Include="..\..\schemas\Astrolabe.Schemas\Astrolabe.Schemas.csproj" />
+    </ItemGroup>
+
+</Project>

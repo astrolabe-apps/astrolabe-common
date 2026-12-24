@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.3"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="7.0.9"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8"/>
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\dotnet\core\Astrolabe.Common\Astrolabe.Common.csproj" />
+      <ProjectReference Include="..\..\dotnet\evaluator\Astrolabe.Evaluator\Astrolabe.Evaluator.csproj" />
+      <ProjectReference Include="..\..\dotnet\core\Astrolabe.JSON\Astrolabe.JSON.csproj" />
+      <ProjectReference Include="..\..\dotnet\schemas\Astrolabe.Schemas.PDF\Astrolabe.Schemas.PDF.csproj" />
+      <ProjectReference Include="..\..\dotnet\schemas\Astrolabe.Schemas\Astrolabe.Schemas.csproj" />
+      <ProjectReference Include="..\..\dotnet\data\Astrolabe.SearchState\Astrolabe.SearchState.csproj" />
+      <ProjectReference Include="..\..\dotnet\evaluator\Astrolabe.Validation\Astrolabe.Validation.csproj" />
+      <ProjectReference Include="..\..\dotnet\services\Astrolabe.LocalUsers\Astrolabe.LocalUsers.csproj" />
+      <ProjectReference Include="..\..\dotnet\services\Astrolabe.OIDC\Astrolabe.OIDC.csproj" />
+      <ProjectReference Include="..\..\dotnet\services\Astrolabe.OIDC.EF\Astrolabe.OIDC.EF.csproj" />
+      <ProjectReference Include="..\..\dotnet\services\Astrolabe.Web.Common\Astrolabe.Web.Common.csproj" />
+      <ProjectReference Include="..\..\dotnet\forms\Astrolabe.Workflow\Astrolabe.Workflow.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="ClientApp\sites\native\app.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\sites\native\cesconfig.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\sites\native\components\FireInitial.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\sites\native\package-lock.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\sites\native\package.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\sites\native\tsconfig.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\package.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\schemas-native\package.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\schemas-native\tsconfig.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\starter-base\app.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\starter-base\form\FireInitial.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\starter-base\package.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\starter-base\tsconfig.json" />
+      <_ContentIncludedByDefault Remove="ClientApp\nativeapp\turbo.json" />
+    </ItemGroup>
+    
+</Project>

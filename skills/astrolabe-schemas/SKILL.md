@@ -353,6 +353,6 @@ new SimpleSchemaField(FieldType.String.ToString(), "firstName")
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.Schemas/`
+- **Path**: `dotnet/schemas/Astrolabe.Schemas/`
 - **Project File**: `Astrolabe.Schemas.csproj`
 - **Namespace**: `Astrolabe.Schemas`

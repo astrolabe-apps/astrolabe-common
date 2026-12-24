@@ -225,6 +225,6 @@ app.UseDomainSpa(app.Environment, "admin"); // Never reached!
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.Web.Common/`
+- **Path**: `dotnet/services/Astrolabe.Web.Common/`
 - **Project File**: `Astrolabe.Web.Common.csproj`
 - **Namespace**: `Astrolabe.Web.Common`

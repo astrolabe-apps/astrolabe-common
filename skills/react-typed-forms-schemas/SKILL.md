@@ -479,6 +479,6 @@ yearOfBirth: intField("Year of Birth") // Defaults to 0
 ## Package Information
 
 - **Package**: `@react-typed-forms/schemas`
-- **Path**: `schemas/`
+- **Path**: `npm/schemas/schemas/`
 - **Published to**: npm
 - **GitHub**: https://github.com/doolse/react-typed-forms

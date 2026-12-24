@@ -17,9 +17,9 @@ mkdir -p "$PACK_DIR"
 
 # Pack each project individually to avoid one failure blocking all
 echo "Building and packing..."
-for proj in *//*.csproj; do
-    dotnet pack "$proj" -c Release -o "$PACK_DIR" --nologo -v quiet 2>/dev/null && true
-done
+while IFS= read -r proj; do
+    dotnet pack "$proj" -c Release -o "$PACK_DIR" --nologo -v quiet 2>/dev/null < /dev/null && true
+done < <(git ls-files '*.csproj')
 
 packages=("$PACK_DIR"/*.nupkg)
 if [ ! -f "${packages[0]}" ]; then

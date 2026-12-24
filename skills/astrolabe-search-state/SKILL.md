@@ -278,6 +278,6 @@ return (query, values) => query.Where(p =>
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.SearchState/`
+- **Path**: `dotnet/data/Astrolabe.SearchState/`
 - **Project File**: `Astrolabe.SearchState.csproj`
 - **Namespace**: `Astrolabe.SearchState`

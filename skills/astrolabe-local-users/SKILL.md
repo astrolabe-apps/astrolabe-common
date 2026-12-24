@@ -273,6 +273,6 @@ user.MfaCodeExpiry = DateTime.UtcNow.AddDays(365); // Way too long!
 
 ## Project Structure Location
 
-- **Path**: `Astrolabe.LocalUsers/`
+- **Path**: `dotnet/services/Astrolabe.LocalUsers/`
 - **Project File**: `Astrolabe.LocalUsers.csproj`
 - **Namespace**: `Astrolabe.LocalUsers`

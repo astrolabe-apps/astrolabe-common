@@ -1,79 +1,79 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 #
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Common", "Astrolabe.Common\Astrolabe.Common.csproj", "{89795D0C-1C96-4DB4-B663-5D0529A43CFA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Common", "dotnet\core\Astrolabe.Common\Astrolabe.Common.csproj", "{89795D0C-1C96-4DB4-B663-5D0529A43CFA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.TestTemplate", "Astrolabe.TestTemplate\Astrolabe.TestTemplate.csproj", "{8241904A-41CC-4237-938E-8D46871CDDA0}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.TestTemplate", "apps\TestTemplate\Astrolabe.TestTemplate.csproj", "{8241904A-41CC-4237-938E-8D46871CDDA0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.JSON", "Astrolabe.JSON\Astrolabe.JSON.csproj", "{E9BE0EAE-0C99-438D-9D47-EAAC8699EE0F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.JSON", "dotnet\core\Astrolabe.JSON\Astrolabe.JSON.csproj", "{E9BE0EAE-0C99-438D-9D47-EAAC8699EE0F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas", "Astrolabe.Schemas\Astrolabe.Schemas.csproj", "{39C9C809-8975-4EF9-92A8-1D59F19E5172}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas", "dotnet\schemas\Astrolabe.Schemas\Astrolabe.Schemas.csproj", "{39C9C809-8975-4EF9-92A8-1D59F19E5172}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.CodeGen", "Astrolabe.CodeGen\Astrolabe.CodeGen.csproj", "{D82D4F5A-7D6E-4715-AE19-EDB97A98FDAA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.CodeGen", "dotnet\core\Astrolabe.CodeGen\Astrolabe.CodeGen.csproj", "{D82D4F5A-7D6E-4715-AE19-EDB97A98FDAA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Annotation", "Astrolabe.Annotation\Astrolabe.Annotation.csproj", "{80E5A635-030B-48E3-AE5B-471618DB85B6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Annotation", "dotnet\core\Astrolabe.Annotation\Astrolabe.Annotation.csproj", "{80E5A635-030B-48E3-AE5B-471618DB85B6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor", "Astrolabe.ColumnEditor\Astrolabe.ColumnEditor.csproj", "{9A627442-9D3D-4CBC-AA7E-0C717FDAB7AE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor", "dotnet\data\Astrolabe.ColumnEditor\Astrolabe.ColumnEditor.csproj", "{9A627442-9D3D-4CBC-AA7E-0C717FDAB7AE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor.Excel", "Astrolabe.ColumnEditor.Excel\Astrolabe.ColumnEditor.Excel.csproj", "{57C4F00D-4FAD-4060-9D7B-E17F0B8B44E4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor.Excel", "dotnet\data\Astrolabe.ColumnEditor.Excel\Astrolabe.ColumnEditor.Excel.csproj", "{57C4F00D-4FAD-4060-9D7B-E17F0B8B44E4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor.NewtonsoftJson", "Astrolabe.ColumnEditor.NewtonsoftJson\Astrolabe.ColumnEditor.NewtonsoftJson.csproj", "{9822A921-E98D-4355-94D3-0FF2367049FA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor.NewtonsoftJson", "dotnet\data\Astrolabe.ColumnEditor.NewtonsoftJson\Astrolabe.ColumnEditor.NewtonsoftJson.csproj", "{9822A921-E98D-4355-94D3-0FF2367049FA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor.STJ", "Astrolabe.ColumnEditor.STJ\Astrolabe.ColumnEditor.STJ.csproj", "{91F1D5DA-B246-47A3-AA3D-3625C7997B9F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.ColumnEditor.STJ", "dotnet\data\Astrolabe.ColumnEditor.STJ\Astrolabe.ColumnEditor.STJ.csproj", "{91F1D5DA-B246-47A3-AA3D-3625C7997B9F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Email", "Astrolabe.Email\Astrolabe.Email.csproj", "{2802A9F0-1671-4FA9-855F-81ED59FA5CB8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Email", "dotnet\services\Astrolabe.Email\Astrolabe.Email.csproj", "{2802A9F0-1671-4FA9-855F-81ED59FA5CB8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.LocalUsers", "Astrolabe.LocalUsers\Astrolabe.LocalUsers.csproj", "{A4319F58-B8C9-4E60-8BF8-C126432528C5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.LocalUsers", "dotnet\services\Astrolabe.LocalUsers\Astrolabe.LocalUsers.csproj", "{A4319F58-B8C9-4E60-8BF8-C126432528C5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.CodeGen", "Astrolabe.Schemas.CodeGen\Astrolabe.Schemas.CodeGen.csproj", "{55314A9C-5A80-4973-9814-5C9C4EC68163}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.CodeGen", "dotnet\schemas\Astrolabe.Schemas.CodeGen\Astrolabe.Schemas.CodeGen.csproj", "{55314A9C-5A80-4973-9814-5C9C4EC68163}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Web.Common", "Astrolabe.Web.Common\Astrolabe.Web.Common.csproj", "{FDB973E9-3ED8-46A4-BB56-99B706BB50BB}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Web.Common", "dotnet\services\Astrolabe.Web.Common\Astrolabe.Web.Common.csproj", "{FDB973E9-3ED8-46A4-BB56-99B706BB50BB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Workflow", "Astrolabe.Workflow\Astrolabe.Workflow.csproj", "{602932A6-FAFD-43E9-BEF9-3C8AEE673A7B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Workflow", "dotnet\forms\Astrolabe.Workflow\Astrolabe.Workflow.csproj", "{602932A6-FAFD-43E9-BEF9-3C8AEE673A7B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Validation", "Astrolabe.Validation\Astrolabe.Validation.csproj", "{AF0FA595-8CE6-4914-AD65-9F1275D16F9E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Validation", "dotnet\evaluator\Astrolabe.Validation\Astrolabe.Validation.csproj", "{AF0FA595-8CE6-4914-AD65-9F1275D16F9E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Evaluator", "Astrolabe.Evaluator\Astrolabe.Evaluator.csproj", "{581E6CEE-70E2-4311-8B0D-E18A49C6F4D1}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Evaluator", "dotnet\evaluator\Astrolabe.Evaluator\Astrolabe.Evaluator.csproj", "{581E6CEE-70E2-4311-8B0D-E18A49C6F4D1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.EF.Search", "Astrolabe.EF.Search\Astrolabe.EF.Search.csproj", "{5AA0BA80-45C9-4A26-8003-06C6AC2D552A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.EF.Search", "dotnet\data\Astrolabe.EF.Search\Astrolabe.EF.Search.csproj", "{5AA0BA80-45C9-4A26-8003-06C6AC2D552A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.SearchState", "Astrolabe.SearchState\Astrolabe.SearchState.csproj", "{1D0E1047-6A44-43F9-B187-B62F5C97DD44}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.SearchState", "dotnet\data\Astrolabe.SearchState\Astrolabe.SearchState.csproj", "{1D0E1047-6A44-43F9-B187-B62F5C97DD44}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.PDF", "Astrolabe.Schemas.PDF\Astrolabe.Schemas.PDF.csproj", "{AEAD021F-DE24-44EC-B731-D5E2DEA958D7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.PDF", "dotnet\schemas\Astrolabe.Schemas.PDF\Astrolabe.Schemas.PDF.csproj", "{AEAD021F-DE24-44EC-B731-D5E2DEA958D7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Patch", "Astrolabe.Patch\Astrolabe.Patch.csproj", "{2C923459-B0E3-45E2-A7DC-717C3627DFB3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Patch", "dotnet\core\Astrolabe.Patch\Astrolabe.Patch.csproj", "{2C923459-B0E3-45E2-A7DC-717C3627DFB3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.ExportCsv", "Astrolabe.Schemas.ExportCsv\Astrolabe.Schemas.ExportCsv.csproj", "{157332EA-6CF8-4633-98C7-96D69C8FA55C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.ExportCsv", "dotnet\schemas\Astrolabe.Schemas.ExportCsv\Astrolabe.Schemas.ExportCsv.csproj", "{157332EA-6CF8-4633-98C7-96D69C8FA55C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Controls", "Astrolabe.Controls\Astrolabe.Controls.csproj", "{A8135275-E301-4327-8E92-ABBBF0D99577}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Controls", "dotnet\core\Astrolabe.Controls\Astrolabe.Controls.csproj", "{A8135275-E301-4327-8E92-ABBBF0D99577}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Common.Tests", "Astrolabe.Common.Tests\Astrolabe.Common.Tests.csproj", "{3484B8EA-D09B-4C24-9370-CC69EE8EBDFA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Common.Tests", "dotnet\core\Astrolabe.Common.Tests\Astrolabe.Common.Tests.csproj", "{3484B8EA-D09B-4C24-9370-CC69EE8EBDFA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Evaluator.Test", "Astrolabe.Evaluator.Test\Astrolabe.Evaluator.Test.csproj", "{BE4E5A86-989B-4C05-8448-FD8043E9959D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Evaluator.Test", "dotnet\evaluator\Astrolabe.Evaluator.Test\Astrolabe.Evaluator.Test.csproj", "{BE4E5A86-989B-4C05-8448-FD8043E9959D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FileStorage", "Astrolabe.FileStorage\Astrolabe.FileStorage.csproj", "{D43CD9B3-2852-4AF5-96F9-DD94E3C46B9F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FileStorage", "dotnet\services\Astrolabe.FileStorage\Astrolabe.FileStorage.csproj", "{D43CD9B3-2852-4AF5-96F9-DD94E3C46B9F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FileStorage.Azure", "Astrolabe.FileStorage.Azure\Astrolabe.FileStorage.Azure.csproj", "{8B626EC9-B181-438C-8F26-AF7860FE564A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FileStorage.Azure", "dotnet\services\Astrolabe.FileStorage.Azure\Astrolabe.FileStorage.Azure.csproj", "{8B626EC9-B181-438C-8F26-AF7860FE564A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.PDF.Tests", "Astrolabe.Schemas.PDF.Tests\Astrolabe.Schemas.PDF.Tests.csproj", "{23A4A1DB-0490-48B9-A10F-E3B849EF2D2D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.PDF.Tests", "dotnet\schemas\Astrolabe.Schemas.PDF.Tests\Astrolabe.Schemas.PDF.Tests.csproj", "{23A4A1DB-0490-48B9-A10F-E3B849EF2D2D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.Tests", "Astrolabe.Schemas.Tests\Astrolabe.Schemas.Tests.csproj", "{ADC333D5-E145-476A-9FB0-DEADAB984125}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Schemas.Tests", "dotnet\schemas\Astrolabe.Schemas.Tests\Astrolabe.Schemas.Tests.csproj", "{ADC333D5-E145-476A-9FB0-DEADAB984125}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Validation.Tests", "Astrolabe.Validation.Tests\Astrolabe.Validation.Tests.csproj", "{277AD50B-84B8-4EE5-B0DF-0EC1058231FF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Validation.Tests", "dotnet\evaluator\Astrolabe.Validation.Tests\Astrolabe.Validation.Tests.csproj", "{277AD50B-84B8-4EE5-B0DF-0EC1058231FF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.OIDC", "Astrolabe.OIDC\Astrolabe.OIDC.csproj", "{08F0A1D2-AF76-457C-A65D-023DDBF1382C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.OIDC", "dotnet\services\Astrolabe.OIDC\Astrolabe.OIDC.csproj", "{08F0A1D2-AF76-457C-A65D-023DDBF1382C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.OIDC.EF", "Astrolabe.OIDC.EF\Astrolabe.OIDC.EF.csproj", "{EFEB1794-7E42-4479-8065-14471BD7E409}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.OIDC.EF", "dotnet\services\Astrolabe.OIDC.EF\Astrolabe.OIDC.EF.csproj", "{EFEB1794-7E42-4479-8065-14471BD7E409}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FormDesigner", "Astrolabe.FormDesigner\Astrolabe.FormDesigner.csproj", "{E195F109-AD42-4449-A532-9FE354697802}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FormDesigner", "dotnet\forms\Astrolabe.FormDesigner\Astrolabe.FormDesigner.csproj", "{E195F109-AD42-4449-A532-9FE354697802}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FormDesigner.EF", "Astrolabe.FormDesigner.EF\Astrolabe.FormDesigner.EF.csproj", "{9A305CA2-CE2A-4248-81E5-7905A1B3791B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FormDesigner.EF", "dotnet\forms\Astrolabe.FormDesigner.EF\Astrolabe.FormDesigner.EF.csproj", "{9A305CA2-CE2A-4248-81E5-7905A1B3791B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Forms.EF", "Astrolabe.Forms.EF\Astrolabe.Forms.EF.csproj", "{6A7F1615-F822-47DD-9B33-9CA3FD0E5D8F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.Forms.EF", "dotnet\forms\Astrolabe.Forms.EF\Astrolabe.Forms.EF.csproj", "{6A7F1615-F822-47DD-9B33-9CA3FD0E5D8F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FormItems", "Astrolabe.FormItems\Astrolabe.FormItems.csproj", "{EC02B79C-82A9-44E1-B664-19058C97ACA2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.FormItems", "dotnet\forms\Astrolabe.FormItems\Astrolabe.FormItems.csproj", "{EC02B79C-82A9-44E1-B664-19058C97ACA2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.JSON.Tests", "Astrolabe.JSON.Tests\Astrolabe.JSON.Tests.csproj", "{D4999D1D-CBA8-42B0-8D83-68BD7F2A25F3}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Astrolabe.JSON.Tests", "dotnet\core\Astrolabe.JSON.Tests\Astrolabe.JSON.Tests.csproj", "{D4999D1D-CBA8-42B0-8D83-68BD7F2A25F3}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

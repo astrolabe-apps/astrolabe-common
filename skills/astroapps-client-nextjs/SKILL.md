@@ -414,6 +414,6 @@ nav.push("?filter=active"); // Adds to browser history
 ## Package Information
 
 - **Package**: `@astroapps/client-nextjs`
-- **Path**: `astrolabe-client-nextjs/`
+- **Path**: `npm/client/client-nextjs/`
 - **Published to**: npm
 - **Version**: 2.1.0+

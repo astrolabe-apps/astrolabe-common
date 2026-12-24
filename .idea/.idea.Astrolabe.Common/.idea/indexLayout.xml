@@ -5,8 +5,8 @@
       <Path>.</Path>
     </attachedFolders>
     <explicitIncludes>
-      <Path>astrolabe-schemas-editor</Path>
-      <Path>forms/core</Path>
+      <Path>npm/designer/schemas-editor</Path>
+      <Path>npm/schemas/forms-core</Path>
     </explicitIncludes>
     <explicitExcludes />
   </component>
